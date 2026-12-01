@@ -1,0 +1,47 @@
+/** CLEARLY LABELLED SAMPLE DATA for component tests - fictional sources on example domains. */
+import type { Report } from "@/lib/types";
+
+export const sampleReport: Report = {
+  id: "r1",
+  project_id: "p1",
+  run_id: "run1",
+  title: "Sample report (test fixture)",
+  generation_mode: "ai",
+  created_at: "2026-01-01T00:00:00Z",
+  updated_at: "2026-01-01T00:00:00Z",
+  content: {
+    title: "Sample report (test fixture)",
+    question: "How do sample widgets perform?",
+    objectives: ["Performance"],
+    depth: "standard",
+    depth_label: "Standard research",
+    generated_at: "2026-01-01T00:00:00Z",
+    generation_mode: "ai",
+    ai_provider: "fake",
+    ai_model: "fake-model",
+    search_provider: "fake",
+    interpretation: "",
+    executive_summary: { text: "Widgets perform well in tests.", source_refs: ["S1"], support_level: "single_source" },
+    methodology: "Fixture methodology.",
+    key_findings: [
+      { statement: "Widgets are fast.", kind: "evidence", source_refs: ["S1"], support_level: "single_source", low_overlap: false },
+      { statement: "Widgets cure everything.", kind: "evidence", source_refs: [], support_level: "no_citation", low_overlap: false },
+      { statement: "Buy more widgets.", kind: "interpretation", source_refs: ["S2"], support_level: "single_source", low_overlap: true },
+    ],
+    topics: [],
+    trends: [],
+    supporting_evidence: [],
+    contradictory_evidence: [],
+    recommendations: [],
+    limitations: ["Small sample."],
+    open_questions: ["What about cost?"],
+    missing_information: [],
+    conclusion: null,
+    bibliography: [
+      { ref: "S1", source_id: "s1", title: "Widget study", url: "https://study.example.edu/w", domain: "study.example.edu", publisher: "", published_date: "2024-05-01", published_date_basis: "page_metadata", retrieved_at: "2026-01-01T00:00:00Z", accessibility_status: "accessible", category: "academic" },
+      { ref: "S2", source_id: "s2", title: "Malicious link", url: "javascript:alert(1)", domain: "bad.example.com", publisher: "", published_date: null, published_date_basis: null, retrieved_at: "2026-01-01T00:00:00Z", accessibility_status: "not_checked", category: "other" },
+    ],
+    citation_stats: { statements: 4, cited_statements: 3, unsupported_statements: 1, invalid_citations_removed: 2 },
+    notice: "Generated with AI assistance from web sources.",
+  },
+};
