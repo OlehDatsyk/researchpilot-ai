@@ -1,0 +1,48 @@
+# Render Blueprint - FREE DEMO variant (no database service, $0).
+# Uses SQLite inside the container. Render's free web services have an ephemeral filesystem and sleep
+# when idle, so ALL DATA (accounts, projects, reports) IS LOST on every restart, sleep or redeploy.
+# For persistent data use render.yaml (Render PostgreSQL) or point DATABASE_URL at an external
+# PostgreSQL database (e.g. a free Neon/Supabase instance).
+# Create it in the Dashboard: New -> Blueprint -> this repo -> Blueprint path "render.free.yaml".
+services:
+  - type: web
+    name: researchpilot-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health/ready
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      # /tmp is writable by the container's non-root user. Ephemeral - see the warning above.
+      - key: DATABASE_URL
+        value: sqlite:////tmp/researchpilot.db
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: EMBEDDED_WORKER
+        value: "true"
+      # Render's load balancer is the only client of the container.
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: FRONTEND_URL
+        sync: false
+      - key: BACKEND_URL
+        sync: false
+      - key: SEARCH_PROVIDER
+        sync: false
+      - key: BRAVE_SEARCH_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: SERPER_API_KEY
+        sync: false
+      - key: AI_PROVIDER
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

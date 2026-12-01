@@ -137,6 +137,12 @@ The repository includes `render.yaml` (Blueprint) and a production `Dockerfile`.
    (checks the database). `/api/health` is a liveness check.
 5. Verify: open the URL, register, create a project. **Workspace settings** shows detected providers.
 
+**Free demo variant.** Render allows one free PostgreSQL database per workspace. If yours is already used,
+`render.free.yaml` deploys only the free web service with SQLite in `/tmp` (New -> Blueprint -> Blueprint
+path `render.free.yaml`). This costs $0, but the filesystem is ephemeral: every restart, sleep or redeploy
+erases all accounts and research. For persistent data, set `DATABASE_URL` to an external PostgreSQL database
+(for example a free Neon or Supabase instance) - no other change is needed.
+
 **Worker options.** The default embedded worker needs no extra service. On a sleeping free instance, runs
 pause while asleep and resume (stale-run recovery) after it wakes. For heavy use, set `EMBEDDED_WORKER=false`
 on the web service and add a Render **Background Worker** from the same Dockerfile with `ROLE=worker`,

@@ -134,7 +134,8 @@ limits, worker claiming/recovery and Alembic migrations. Fixtures are fictional 
 
 `render.yaml` defines a Render Blueprint: one PostgreSQL database and one Docker web service (API + UI +
 embedded worker). Provider keys are entered in the Render Dashboard; the blueprint does not create any
-external accounts. Details and alternatives (dedicated worker) are in [INSTRUCTION.md](INSTRUCTION.md#deployment-on-render).
+external accounts. `render.free.yaml` is a $0 demo variant without a database service (SQLite, data is
+erased whenever the free instance restarts or sleeps). Details and alternatives (dedicated worker) are in [INSTRUCTION.md](INSTRUCTION.md#deployment-on-render).
 
 ## Limitations
 
