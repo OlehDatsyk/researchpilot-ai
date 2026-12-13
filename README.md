@@ -1,5 +1,9 @@
 # ResearchPilot AI
 
+> **Live demo:** [researchpilot-ai-hhbe.onrender.com](https://researchpilot-ai-hhbe.onrender.com) · **Repository:** [OlehDatsyk/researchpilot-ai](https://github.com/OlehDatsyk/researchpilot-ai)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 An AI-assisted research workspace. You describe a research question; ResearchPilot plans subtopics,
 searches the web through a configured search API, collects and de-duplicates sources, groups verbatim
 evidence by topic, identifies agreement, contradictions and gaps, and writes a structured report in which
